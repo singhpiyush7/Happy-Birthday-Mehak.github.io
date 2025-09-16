@@ -1,0 +1,1779 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, Mehak! 🍁✨</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lora:ital,wght@0,400;0,700;1,400&family=Satisfy&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #5C2C6F;
+            /* Lighter purple */
+            --bg-end: #8A4A7B;
+            /* Lighter pink */
+            --primary-color: #f9d423;
+            /* --- COLOR FIX: New gradient variables --- */
+            --card-bg-start: #FFF8DC;
+            /* Cornsilk */
+            --card-bg-end: #FFEFB3;
+            /* A warmer yellow */
+            --text-color: #8B4513;
+            --light-text: #ffffff;
+            --box-size: 200px;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(to bottom, var(--bg-start), var(--bg-end));
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #twilight-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .stage-container {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease-in-out;
+            z-index: 10;
+        }
+
+        .stage-container.is-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #stage-gift .gift-box-container {
+            position: relative;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Satisfy', cursive;
+            font-size: 1.2em;
+            color: var(--light-text);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            animation: hintBounce 2s infinite ease-in-out;
+        }
+
+        @keyframes hintBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            50% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        .card {
+            width: 90vw;
+            height: 85vh;
+            max-width: 700px;
+            max-height: 750px;
+            /* --- COLOR FIX: New ambient yellow gradient --- */
+            background-image: linear-gradient(to bottom, var(--card-bg-start), var(--card-bg-end));
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            /* For fireworks canvas */
+        }
+
+        #stage-cover .card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            /* Changed for better spacing */
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #stage-message .card-content {
+            padding: 20px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        /* --- SCROLLBAR FIX: Themed scrollbar to match the card --- */
+        #stage-message .card-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #stage-message .card-content::-webkit-scrollbar-track {
+            background: rgba(139, 69, 19, 0.1);
+            /* Faint brown track */
+            border-radius: 4px;
+        }
+
+        #stage-message .card-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        #stage-message .card-content::-webkit-scrollbar-thumb:hover {
+            background: #e67e22;
+        }
+
+        /* --- PORTRAIT FIX: New SVG Background --- */
+        .portrait-wrapper,
+        .cover-portrait-wrapper {
+            position: relative;
+            margin-bottom: 0;
+            /* Changed for better spacing */
+            width: 180px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3cdefs%3e%3cpath id='f' d='M50,5 C70,10 75,30 50,50 C25,30 30,10 50,5 Z' fill='%23f9d423'/%3e%3c/defs%3e%3cg opacity='0.8'%3e%3cuse href='%23f' transform='rotate(0, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(60, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(120, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(180, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(240, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(300, 50, 50) scale(1.1)'/%3e%3c/g%3e%3cg opacity='0.5' transform='scale(0.85) translate(8.8, 8.8)'%3e%3cuse href='%23f' transform='rotate(30, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(90, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(150, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(210, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(270, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(330, 50, 50) scale(1.1)'/%3e%3c/g%3e%3c/svg%3e");
+            background-size: 110%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Adjusted the specific margin for the message portrait */
+        .portrait-wrapper {
+            margin-bottom: 25px;
+        }
+
+        .portrait,
+        .cover-portrait {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--text-color);
+            font-size: clamp(2.5em, 8vw, 3.5em);
+            /* Increased font size */
+            text-align: center;
+            margin: 0;
+            /* Changed for better spacing */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 1.2em;
+            text-align: left;
+            max-width: 60ch;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--text-color);
+            /* Added brown text color */
+        }
+
+        .button-wrapper {
+            text-align: center;
+            margin-top: 30px;
+            padding-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .themed-button {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-family: 'Satisfy', cursive;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background-color .3s, transform .2s, box-shadow .2s;
+            width: 100%;
+            max-width: 350px;
+            box-sizing: border-box;
+        }
+
+        .themed-button:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 500px) {
+            .button-wrapper {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .themed-button {
+                width: auto;
+            }
+        }
+
+        #fireworksCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 30;
+            pointer-events: none;
+            display: none;
+        }
+
+        .gift-box-container {
+            cursor: pointer;
+            perspective: 1200px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-box {
+            width: var(--box-size);
+            height: var(--box-size);
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-15deg) rotateY(25deg);
+            transition: transform 0.5s;
+        }
+
+        .box-lid {
+            width: calc(var(--box-size) + 8px);
+            height: calc(var(--box-size) + 8px);
+            position: absolute;
+            top: calc(30px* -1);
+            left: calc(8px/ -2);
+            transform-style: preserve-3d;
+            transform-origin: 50% 100% calc(var(--box-size)/ -2);
+            /* --- TIMING FIX: Synced to stage transition time --- */
+            transition: transform 1.5s cubic-bezier(.68, -.55, .265, 1.55);
+            /* SLOWED DOWN ANIMATION */
+        }
+
+        .gift-box.open .box-lid {
+            transform: rotateX(120deg)
+        }
+
+        .face {
+            position: absolute;
+            background-color: #5a0000;
+            background-image: url(https://www.transparenttextures.com/patterns/wood-pattern.png), linear-gradient(145deg, #800000 0%, #5a0000 70%);
+            background-size: 150px 150px, cover;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, .5), 0 0 8px rgba(0, 0, 0, .5);
+            border: 1px solid rgba(255, 255, 255, .1)
+        }
+
+        .box-base {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d
+        }
+
+        .box-base .side {
+            width: var(--box-size);
+            height: var(--box-size)
+        }
+
+        .box-base .front {
+            transform: translateZ(calc(var(--box-size)/ 2))
+        }
+
+        .box-base .back {
+            transform: rotateY(180deg) translateZ(calc(var(--box-size)/ 2))
+        }
+
+        .box-base .left {
+            transform: rotateY(-90deg) translateZ(calc(var(--box-size)/ 2))
+        }
+
+        .box-base .right {
+            transform: rotateY(90deg) translateZ(calc(var(--box-size)/ 2))
+        }
+
+        .box-base .bottom {
+            width: var(--box-size);
+            height: var(--box-size);
+            top: calc(var(--box-size)/ 2);
+            transform: rotateX(-90deg)
+        }
+
+        .box-lid .top {
+            width: 100%;
+            height: 100%;
+            transform: translateY(calc(30px/ -2)) rotateX(90deg);
+            transform-style: preserve-3d;
+            overflow: hidden
+        }
+
+        .box-lid .lid-side {
+            width: 100%;
+            height: 30px
+        }
+
+        .box-lid .front {
+            transform: translateZ(calc((var(--box-size) + 8px)/ 2))
+        }
+
+        .box-lid .back {
+            transform: rotateY(180deg) translateZ(calc((var(--box-size) + 8px)/ 2))
+        }
+
+        .box-lid .left {
+            transform: rotateY(-90deg) translateZ(calc((var(--box-size) + 8px)/ 2))
+        }
+
+        .box-lid .right {
+            transform: rotateY(90deg) translateZ(calc((var(--box-size) + 8px)/ 2))
+        }
+
+        .ribbon {
+            position: absolute;
+            background-color: #f9d423;
+            background-image: url(https://www.transparenttextures.com/patterns/soft-wallpaper.png), linear-gradient(135deg, #fff2a6 0%, #f9d423 50%, #b89b00 100%);
+            background-size: 50px 50px, cover;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, .5), 0 2px 5px rgba(0, 0, 0, .3)
+        }
+
+        .ribbon-h {
+            width: 100%;
+            height: 25px;
+            top: calc(50% - 25px/ 2)
+        }
+
+        .ribbon-v {
+            width: 25px;
+            height: 100%;
+            left: calc(50% - 25px/ 2)
+        }
+
+        .box-base .ribbon,
+        .box-lid .top .ribbon,
+        .box-base .front .ribbon,
+        .box-base .back .ribbon,
+        .box-base .left .ribbon,
+        .box-base .right .ribbon {
+            z-index: 1;
+            transform: translateZ(1px)
+        }
+
+        .bow {
+            position: absolute;
+            top: calc(50% - 35px);
+            left: calc(50% - 35px);
+            width: 70px;
+            height: 70px;
+            transform-style: preserve-3d;
+            transform: translateZ(2px) rotateX(-20deg);
+            opacity: 1;
+            transition: opacity .5s;
+            z-index: 2
+        }
+
+        .gift-box.open .bow {
+            opacity: 0
+        }
+
+        .bow-loop {
+            position: absolute;
+            width: 30px;
+            height: 60px;
+            border: 4px solid #f9d423;
+            border-radius: 50%;
+            transform-origin: bottom center;
+            background-color: #f9d423;
+            background-image: linear-gradient(135deg, #fff2a6 0%, #f9d423 50%);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, .5)
+        }
+
+        .bow-loop-left {
+            left: 5px;
+            transform: rotateZ(-45deg) rotateX(20deg)
+        }
+
+        .bow-loop-right {
+            right: 5px;
+            transform: rotateZ(45deg) rotateX(-20deg)
+        }
+
+        .bow-center {
+            position: absolute;
+            width: 22px;
+            height: 25px;
+            background: #f9d423;
+            background-image: linear-gradient(to right, #b89b00 10%, #fff2a6 50%, #b89b00 90%);
+            border-radius: 4px;
+            top: 22px;
+            left: 24px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, .4), 1px 1px 3px rgba(0, 0, 0, .3);
+            border: 1px solid #b89b00;
+            z-index: 10
+        }
+
+        .burst-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 50;
+        }
+
+        .burst-container .particle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 12px;
+            /* Increased size */
+            height: 12px;
+            /* Increased size */
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .burst-container.animate .particle {
+            animation: burst 1.2s ease-out forwards;
+            /* Increased duration */
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* --- ADDED FOR TYPEWRITER EFFECT --- */
+        .typing-cursor {
+            display: inline-block;
+            width: 0.6em;
+            height: 1.1em;
+            background-color: var(--primary-color);
+            box-shadow: 0 0 8px var(--primary-color);
+            border-radius: 1px;
+            animation: blink 1s step-end infinite;
+            margin-left: 3px;
+            vertical-align: bottom;
+        }
+
+        @keyframes blink {
+
+            from,
+            to {
+                background-color: transparent;
+                box-shadow: none;
+            }
+
+            50% {
+                background-color: var(--primary-color);
+                box-shadow: 0 0 8px var(--primary-color);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="twilight-canvas"></canvas>
+
+    <div class="stage-container is-active" id="stage-gift">
+        <div class="gift-box-container" id="giftContainer">
+            <div class="gift-box" id="giftBox">
+                <div class="box-base">
+                    <div class="face side front">
+                        <div class="ribbon ribbon-v"></div>
+                    </div>
+                    <div class="face side back">
+                        <div class="ribbon ribbon-v"></div>
+                    </div>
+                    <div class="face side left">
+                        <div class="ribbon ribbon-h"></div>
+                    </div>
+                    <div class="face side right">
+                        <div class="ribbon ribbon-h"></div>
+                    </div>
+                    <div class="face bottom"></div>
+                </div>
+                <div class="box-lid">
+                    <div class="face top">
+                        <div class="ribbon ribbon-h"></div>
+                        <div class="ribbon ribbon-v"></div>
+                        <div class="bow">
+                            <div class="bow-loop bow-loop-left"></div>
+                            <div class="bow-loop bow-loop-right"></div>
+                            <div class="bow-center"></div>
+                        </div>
+                    </div>
+                    <div class="face lid-side front"></div>
+                    <div class="face lid-side back"></div>
+                    <div class="face lid-side left"></div>
+                    <div class="face lid-side right"></div>
+                </div>
+            </div>
+        </div>
+        <div class="burst-container" id="burstContainer"></div>
+        <div class="hint" id="hint">A special gift from the mountains</div>
+    </div>
+
+    <div class="stage-container" id="stage-cover">
+        <div class="card">
+            <div class="card-content">
+                <div class="cover-portrait-wrapper">
+                    <img id="cover-portrait" class="cover-portrait" src="">
+                </div>
+                <h1>Happy Birthday,<br>Mehak!</h1>
+                <button id="open-card-btn" class="themed-button">Open Card</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stage-container" id="stage-message">
+        <div class="card">
+            <div class="card-content" id="page-content">
+            </div>
+        </div>
+    </div>
+    <canvas id="fireworksCanvas"></canvas>
+
+
+    <script>
+        // --- Configuration ---
+        const HER_NAME = "Mehak";
+        const YOUR_NAME = "Piyush";
+        const PORTRAIT_URL = "Mehak's_Pic.jpg";
+
+        const fullMessage = `It’s your birthday, and I know how good it feels today. Friends wish you, family members bless you, and all this makes us feel that we mean something to them and feel supported.\n\n
+            You remember last year when I didn’t know your birthday? Then, you casually gave us your birthday treat. And look at me, how foolish I was—I didn’t even ask for your birthday date at that time! But now I know and won’t forget.\n\n
+            Once, you told me that your name is just too common and you don’t like it much. But let me tell you, your name signifies a pleasant and enchanting aroma, and you make the people around you feel the same with your acts of kindness, helpfulness, and by making them laugh with your childish acts.\n\n
+            Speaking of childish acts, I’m reminded of so many moments when you were just being your playful self 🤭. Let me jog your memory with one of those. You might have forgotten how our probability teacher, in front of the whole class, told us that you ran after seeing a monkey, jumping like a child. She couldn’t control her laughter, and the best part? She forgot your name at that moment! The whole class was laughing—not at you, but at your reaction 😂.\n\n
+            [PORTRAIT]\n
+            Mehak, you are just superb. I’ve said it before, I’m saying it again, and I mean it. I know you roll your eyes when I say that, but hear me out. You’re the most beautiful, brilliant, and magnificently amazing person I know. You’re so smart, so talented, and you’ve got this incredible never-give-up attitude that sets you apart from others. How could someone with all that not be perfect? Your life so far is like an amazing story—full of moments that make you, you, and leave the rest of us in awe of how you make everything so memorable and perfect.\n\n
+            I call myself an overthinker, and you know it, but from my perspective, you’re an overthinker too. I know you sometimes worry and doubt how amazing you are, but trust me, you’ve got everything it takes to enjoy life while working toward a great future. Don’t worry too much about how things will go in the future; let yourself live in the present moment. When you focus too much on the future, you might forget to enjoy the present. You’re not a god who can see the future—what’s in our hands is making the best of today. So, just go with the flow. Give your best in the present, and the rest will fall into place.\n\n
+            Today’s your day, so let’s make it all about you. Forget every worry, every stress, and go have the best time with your friends. Throw a birthday treat, play your favorite games, binge those movies you love, or do anything that makes your heart happy. You deserve it.\n\n
+            Here’s to celebrating you today and always. Go make this day as unforgettable as you are!\n\n
+            With all my wishes, ${YOUR_NAME}\n\n
+            [BUTTONS]`;
+
+        // --- DOM Elements ---
+        const giftContainer = document.getElementById('giftContainer');
+        const giftBox = document.getElementById('giftBox');
+        const burstContainer = document.getElementById('burstContainer');
+        const openCardBtn = document.getElementById('open-card-btn');
+        const pageContent = document.getElementById('page-content');
+        const coverPortrait = document.getElementById('cover-portrait');
+        const twilightCanvas = document.getElementById('twilight-canvas');
+        const fireworksCanvas = document.getElementById('fireworksCanvas');
+        const fireworksCtx = fireworksCanvas.getContext('2d');
+        const stageGift = document.getElementById('stage-gift');
+        const stageCover = document.getElementById('stage-cover');
+        const stageMessage = document.getElementById('stage-message');
+
+        // --- NEW: Utility for typewriter effect ---
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        function createBurstParticles() {
+            // --- INCREASED PARTICLE COUNT AND SPREAD ---
+            for (let i = 0; i < 100; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const angle = Math.random() * 360;
+                const distance = Math.random() * 200 + 150; // Increased spread
+                const x = Math.cos(angle * (Math.PI / 180)) * distance;
+                const y = Math.sin(angle * (Math.PI / 180)) * distance;
+                particle.style.setProperty('--x', `${x}px`);
+                particle.style.setProperty('--y', `${y}px`);
+                const colors = ['#f9d423', '#e67e22', '#d35400', '#f1c40f', '#ffffff'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                burstContainer.appendChild(particle);
+            }
+        }
+
+        let isGiftOpened = false;
+        // --- RE-TIMED ANIMATION ---
+        function openGift() {
+            if (isGiftOpened) return;
+            isGiftOpened = true;
+            if (navigator.vibrate) navigator.vibrate(50);
+
+            // 1. Trigger the lid opening animation (1.5s)
+            giftBox.classList.add('open');
+            burstContainer.classList.add('animate');
+            giftContainer.style.cursor = 'default';
+
+            // 2. After 900ms, start the cross-fade. This ensures the card is fully
+            // visible at the exact moment the 1.5s lid animation finishes.
+            setTimeout(() => {
+                stageGift.classList.remove('is-active'); // Start fading out the gift
+                stageCover.classList.add('is-active');  // Start fading in the card
+            }, 900);
+        }
+
+
+        // --- CHANGED: This function now only parses the message into a data structure ---
+        function parseMessage() {
+            const elements = [];
+            const paragraphs = fullMessage.split('\n');
+            paragraphs.forEach(p => {
+                const trimmedP = p.trim();
+                if (trimmedP) {
+                    if (trimmedP === '[PORTRAIT]') {
+                        elements.push({ type: 'portrait' });
+                    } else if (trimmedP === '[BUTTONS]') {
+                        elements.push({ type: 'buttons' });
+                    } else {
+                        // --- FIX: Removed the .replace() calls to keep emojis as unicode characters ---
+                        elements.push({
+                            type: 'p',
+                            content: trimmedP
+                        });
+                    }
+                }
+            });
+            return elements;
+        }
+
+        // --- NEW: Typewriter effect function ---
+        async function typeMessage(elements, container) {
+            const typingSpeed = 40;
+            const elementPause = 400;
+            container.innerHTML = '';
+
+            const cursor = document.createElement('span');
+            cursor.className = 'typing-cursor';
+
+            for (const element of elements) {
+                if (element.type === 'p') {
+                    const p = document.createElement('p');
+                    container.appendChild(p);
+                    const textNode = document.createTextNode('');
+                    p.appendChild(textNode);
+                    p.appendChild(cursor);
+
+                    for (const char of element.content) {
+                        textNode.nodeValue += char;
+                        container.scrollTop = container.scrollHeight;
+                        await sleep(typingSpeed);
+                    }
+                    container.appendChild(cursor);
+                } else if (element.type === 'portrait') {
+                    const el = document.createElement('div');
+                    el.innerHTML = `<div class="portrait-wrapper"><img class="portrait" src="${PORTRAIT_URL}" alt="Portrait"></div>`;
+                    container.appendChild(el.firstChild);
+                    container.appendChild(cursor);
+                    container.scrollTop = container.scrollHeight;
+                    await sleep(elementPause);
+                } else if (element.type === 'buttons') {
+                    const el = document.createElement('div');
+                    el.innerHTML = `<div class="button-wrapper"><button class="themed-button" onclick="triggerCelebration()">A Birthday Surprise!</button><button class="themed-button" onclick="resetAnimation()">Replay</button></div>`;
+                    container.appendChild(el.firstChild);
+                }
+            }
+            cursor.remove();
+        }
+
+
+        // --- FIREWORKS LOGIC (UNCHANGED) ---
+        let celebrationInProgress = false;
+        const fireworkColors = ["#f9d423", "#f5f5dc", "#c62828", "#ffffff"];
+        let fireworks = [], fireworkParticles = [];
+        class Firework { constructor(e, t, r, s) { this.x = e, this.y = t, this.targetX = r, this.targetY = s; const a = fireworkColors[Math.floor(Math.random() * fireworkColors.length)]; this.color = a, this.trail = [], this.speed = 2 * Math.random() + 2, this.angle = Math.atan2(s - t, r - e), this.brightness = 0, this.fade = !1 } update() { if (this.fade) return this.brightness -= 4, this.brightness <= 0; this.x += Math.cos(this.angle) * this.speed, this.y += Math.sin(this.angle) * this.speed, this.brightness += 3, this.brightness > 100 && (this.brightness = 100), this.trail.push({ x: this.x, y: this.y, brightness: this.brightness }), this.trail.length > 5 && this.trail.shift(); const e = Math.hypot(this.targetX - this.x, this.targetY - this.y); return e < this.speed || this.y < this.targetY ? (this.explode(), !0) : !1 } draw() { const e = this.trail[0]; if (!e) return; fireworksCtx.beginPath(), fireworksCtx.moveTo(e.x, e.y); for (let t = 1; t < this.trail.length; t++)fireworksCtx.lineTo(this.trail[t].x, this.trail[t].y); fireworksCtx.strokeStyle = this.color, fireworksCtx.globalAlpha = this.brightness / 100, fireworksCtx.lineWidth = 2, fireworksCtx.stroke(), fireworksCtx.globalAlpha = 1 } explode() { for (let e = 0; e < 250; e++)fireworkParticles.push(new FireworkParticle(this.x, this.y, this.color)) } }
+        class FireworkParticle { constructor(e, t, r) { this.x = e, this.y = t, this.v = { x: 8 * Math.random() - 4, y: 8 * Math.random() - 4 }, this.gravity = .1, this.friction = .98, this.alpha = 1, this.fade = .02, this.color = r, this.size = 2 } update() { return this.v.x *= this.friction, this.v.y *= this.friction, this.v.y += this.gravity, this.x += this.v.x, this.y += this.v.y, this.alpha -= this.fade, this.alpha <= this.fade } draw() { fireworksCtx.save(), fireworksCtx.globalAlpha = this.alpha, fireworksCtx.fillStyle = this.color, fireworksCtx.beginPath(), fireworksCtx.arc(this.x, this.y, this.size, 0, 2 * Math.PI), fireworksCtx.fill(), fireworksCtx.restore() } }
+        function animateFireworks() { fireworksCtx.globalCompositeOperation = "destination-out", fireworksCtx.fillStyle = "rgba(0,0,0, 0.15)", fireworksCtx.fillRect(0, 0, fireworksCanvas.width, fireworksCanvas.height), fireworksCtx.globalCompositeOperation = "lighter", fireworks = fireworks.filter(e => !e.update()), fireworkParticles = fireworkParticles.filter(e => !e.update()), fireworks.forEach(e => e.draw()), fireworkParticles.forEach(e => e.draw()); if (fireworks.length > 0 || fireworkParticles.length > 0) { requestAnimationFrame(animateFireworks) } else { fireworksCanvas.style.display = "none"; celebrationInProgress = !1 } }
+        function launchFirework() { const e = window.innerWidth, t = window.innerHeight, r = e * Math.random(), s = t, a = e * Math.random(), i = t * Math.random() / 2; fireworks.push(new Firework(r, s, a, i)) }
+
+        function triggerCelebration() {
+            if (celebrationInProgress) return;
+            celebrationInProgress = true;
+            fireworksCanvas.width = window.innerWidth;
+            fireworksCanvas.height = window.innerHeight;
+            navigator.vibrate && navigator.vibrate([100, 50, 100]);
+            fireworksCanvas.style.display = "block";
+            launchFirework();
+            animateFireworks();
+            for (let e = 1; e < 15; e++) setTimeout(launchFirework, 100 * e);
+            const e = setInterval(launchFirework, 250);
+            setTimeout(() => clearInterval(e), 5000);
+        }
+
+        function resetAnimation() {
+            if (navigator.vibrate) navigator.vibrate(50);
+            window.location.reload()
+        }
+
+        // --- BACKGROUND CANVAS (UNCHANGED) ---
+        let mouseX = window.innerWidth / 2, distantMountainsPath, closerHillsPath;
+        const leaves = [], leafColors = ["#f9d423", "#ffb030", "#e67e22", "#DAA520", "#FFD700"], leafSprites = [], leafShapes = [new Path2D("M25 0 C45 15, 45 30, 50 50 C45 70, 35 90, 25 100 C15 90, 5 70, 0 50 C5 30, 5 15, 25 0 Z"), new Path2D("M50 0 L61 35 L98 35 L68 57 L79 91 L50 70 L21 91 L32 57 L2 35 L39 35 Z")]; // --- UPDATED leafColors ---
+        const stars = [], nebulaTexture = document.createElement("canvas");
+        let nebulaCtx = twilightCanvas.getContext("2d"), nebulaOffset = 0, nebulaSpeed = .5;
+        function createNebulaTexture() { const e = nebulaTexture; e.width = 2 * twilightCanvas.width, e.height = twilightCanvas.height, nebulaCtx = e.getContext("2d"); const t = nebulaCtx.createRadialGradient(e.width / 2, e.height / 2, 0, e.width / 2, e.height / 2, Math.max(e.width, e.height) / 2); t.addColorStop(0, "rgba(100, 0, 150, 0.1)"), t.addColorStop(.5, "rgba(100, 10, 100, 0.15)"), t.addColorStop(1, "rgba(0, 0, 0, 0)"), nebulaCtx.fillStyle = t, nebulaCtx.fillRect(0, 0, e.width, e.height); for (let r = 0; r < 50; r++) { const o = Math.random() * e.width, a = Math.random() * e.height, i = 100 * Math.random() + 50, n = `rgba(${50 * Math.random() + 50}, ${50 * Math.random() + 50}, ${50 * Math.random() + 100}, 0.05)`; nebulaCtx.beginPath(), nebulaCtx.arc(o, a, i, 0, 2 * Math.PI), nebulaCtx.fillStyle = n, nebulaCtx.fill() } }
+        function generateStars() { stars.length = 0; const e = window.innerWidth < 768 ? 100 : 250; for (let t = 0; t < e; t++)stars.push({ x: Math.random() * twilightCanvas.width, y: .7 * Math.random() * twilightCanvas.height, radius: 1.5 * Math.random() + .5, alpha: Math.random(), flickerSpeed: .05 * Math.random() + .01 }) }
+        function drawStars() {
+            stars.forEach(e => {
+                e.alpha += e.flickerSpeed * (Math.random() > .5 ? 1 : -1),
+                    e.alpha > 1 && (e.alpha = 1),
+                    e.alpha < .2 && (e.alpha = .2),
+                    twilightCanvas.getContext("2d").beginPath(),
+                    twilightCanvas.getContext("2d").arc(e.x, e.y, e.radius, 0, 2 * Math.PI),
+                    // --- Reverted star color back to white ---
+                    twilightCanvas.getContext("2d").fillStyle = `rgba(255, 255, 255, ${e.alpha})`,
+                    twilightCanvas.getContext("2d").fill()
+            })
+        }
+        function resizeCanvas() { twilightCanvas.width = window.innerWidth, twilightCanvas.height = window.innerHeight, fireworksCanvas.width = window.innerWidth, fireworksCanvas.height = window.innerHeight, distantMountainsPath = new Path2D, distantMountainsPath.moveTo(-100, window.innerHeight), distantMountainsPath.lineTo(-100, .5 * window.innerHeight), distantMountainsPath.quadraticCurveTo(.25 * window.innerWidth, .35 * window.innerHeight, .5 * window.innerWidth, .5 * window.innerHeight), distantMountainsPath.quadraticCurveTo(.8 * window.innerWidth, .6 * window.innerHeight, window.innerWidth + 100, .45 * window.innerHeight), distantMountainsPath.lineTo(window.innerWidth + 100, window.innerHeight), distantMountainsPath.closePath(), closerHillsPath = new Path2D, closerHillsPath.moveTo(-100, window.innerHeight), closerHillsPath.lineTo(-100, .7 * window.innerHeight), closerHillsPath.quadraticCurveTo(.3 * window.innerWidth, .6 * window.innerHeight, .6 * window.innerWidth, .75 * window.innerHeight), closerHillsPath.quadraticCurveTo(.9 * window.innerWidth, .8 * window.innerHeight, window.innerWidth + 100, .7 * window.innerHeight), closerHillsPath.lineTo(window.innerWidth + 100, window.innerHeight), closerHillsPath.closePath(), createNebulaTexture(), generateStars(), initTwilightScene() }
+        window.addEventListener("resize", resizeCanvas), window.addEventListener("mousemove", e => { mouseX = e.clientX });
+
+        function initTwilightScene() {
+            if (0 === leafSprites.length) {
+                const e = 30;
+                leafShapes.forEach(t => {
+                    leafColors.forEach(r => {
+                        const o = document.createElement("canvas");
+                        o.width = e, o.height = e;
+                        const a = o.getContext("2d");
+                        a.fillStyle = r, a.translate(e / 2, e / 2), a.scale(e / 100, e / 100), a.translate(-50, -50), a.fill(t), leafSprites.push(o)
+                    })
+                })
+            }
+            leaves.length = 0;
+            const e = window.innerWidth < 768 ? 30 : 60;  // REDUCED LEAF COUNT
+            for (let t = 0; t < e; t++)leaves.push({ x: Math.random() * twilightCanvas.width, y: -20 - Math.random() * twilightCanvas.height, size: 15 * Math.random() + 10, speedY: 1 * Math.random() + .5, sway: Math.random() * Math.PI, rotation: 360 * Math.random(), rotationSpeed: 2 * (Math.random() - .5), sprite: leafSprites[Math.floor(Math.random() * leafSprites.length)], layer: Math.random() > .4 ? "foreground" : "background" });
+            leaves.sort((e, t) => "background" === e.layer ? -1 : 1)
+        }
+
+        let frameCounter = 0; function animateTwilightScene() { requestAnimationFrame(animateTwilightScene), frameCounter++; const { width: e, height: t } = twilightCanvas, r = twilightCanvas.getContext("2d").createLinearGradient(0, 0, 0, t); r.addColorStop(0, getComputedStyle(document.documentElement).getPropertyValue("--bg-start").trim()), r.addColorStop(1, getComputedStyle(document.documentElement).getPropertyValue("--bg-end").trim()), twilightCanvas.getContext("2d").fillStyle = r, twilightCanvas.getContext("2d").fillRect(0, 0, e, t), nebulaOffset = (nebulaOffset + nebulaSpeed) % nebulaTexture.width, twilightCanvas.getContext("2d").drawImage(nebulaTexture, nebulaOffset - nebulaTexture.width, 0, nebulaTexture.width, nebulaTexture.height), twilightCanvas.getContext("2d").drawImage(nebulaTexture, nebulaOffset, 0, nebulaTexture.width, nebulaTexture.height), twilightCanvas.getContext("2d").drawImage(nebulaTexture, nebulaOffset + nebulaTexture.width, 0, nebulaTexture.width, nebulaTexture.height), drawStars(); const o = twilightCanvas.getContext("2d").createRadialGradient(e - 80, 80, 0, e - 80, 80, 100), a = .5 + .2 * Math.sin(.01 * frameCounter); o.addColorStop(0, `rgba(255, 255, 240, ${a})`), o.addColorStop(1, "rgba(255, 255, 240, 0)"), twilightCanvas.getContext("2d").fillStyle = o, twilightCanvas.getContext("2d").fillRect(0, 0, e, t), twilightCanvas.getContext("2d").fillStyle = "rgba(255, 255, 240, 0.8)", twilightCanvas.getContext("2d").beginPath(), twilightCanvas.getContext("2d").arc(e - 80, 80, 30, 0, 2 * Math.PI), twilightCanvas.getContext("2d").fill(), twilightCanvas.getContext("2d").fillStyle = r, twilightCanvas.getContext("2d").beginPath(), twilightCanvas.getContext("2d").arc(e - 70, 70, 28, 0, 2 * Math.PI), twilightCanvas.getContext("2d").fill(); const i = .1 * (mouseX - e / 2); twilightCanvas.getContext("2d").save(), twilightCanvas.getContext("2d").translate(i, 0), twilightCanvas.getContext("2d").fillStyle = "#200A2D", twilightCanvas.getContext("2d").fill(distantMountainsPath), twilightCanvas.getContext("2d").restore(); const n = .2 * (mouseX - e / 2); twilightCanvas.getContext("2d").save(), twilightCanvas.getContext("2d").translate(n, 0), twilightCanvas.getContext("2d").fillStyle = "#150520", twilightCanvas.getContext("2d").fill(closerHillsPath), twilightCanvas.getContext("2d").restore(), leaves.forEach(r => { r.y += r.speedY, r.x += Math.sin(r.sway), r.sway += .02, r.rotation += r.rotationSpeed, r.y > t + 20 && (r.y = -20, r.x = Math.random() * e), twilightCanvas.getContext("2d").save(), twilightCanvas.getContext("2d").globalAlpha = "background" === r.layer ? .4 : .8, twilightCanvas.getContext("2d").translate(r.x, r.y), twilightCanvas.getContext("2d").rotate(r.rotation * Math.PI / 180), twilightCanvas.getContext("2d").drawImage(r.sprite, -r.size / 2, -r.size / 2, r.size, r.size), twilightCanvas.getContext("2d").restore() }) }
+
+        // --- Initial Setup ---
+        window.addEventListener('load', () => {
+            let parsedMessage = parseMessage();
+
+            resizeCanvas();
+            animateTwilightScene();
+            createBurstParticles();
+            coverPortrait.src = PORTRAIT_URL;
+
+            giftContainer.addEventListener('click', openGift, { once: true });
+
+            openCardBtn.addEventListener('click', () => {
+                if (navigator.vibrate) navigator.vibrate(50);
+                stageCover.classList.remove('is-active');
+                setTimeout(() => {
+                    stageMessage.classList.add('is-active');
+                    // --- NEW: Trigger typewriter effect ---
+                    typeMessage(parsedMessage, pageContent);
+                }, 600);
+            }, { once: true });
+        });
+
+        let titleEmojis = ['🍁', '✨', '🍂', '💜', '🌟'];
+        setInterval(() => {
+            document.title = `Happy Birthday, ${HER_NAME}! ${titleEmojis[Math.floor(Math.random() * titleEmojis.length)]}`;
+        }, 1500);
+    </script>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, Mehak! 🍁✨</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lora:ital,wght@0,400;0,700;1,400&family=Satisfy&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #5C2C6F;
+            /* Lighter purple */
+            --bg-end: #8A4A7B;
+            /* Lighter pink */
+            --primary-color: #f9d423;
+            /* --- COLOR FIX: New gradient variables --- */
+            --card-bg-start: #FFF8DC;
+            /* Cornsilk */
+            --card-bg-end: #FFEFB3;
+            /* A warmer yellow */
+            --text-color: #8B4513;
+            --light-text: #ffffff;
+            --box-size: 200px;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(to bottom, var(--bg-start), var(--bg-end));
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #twilight-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .stage-container {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease-in-out;
+            z-index: 10;
+        }
+
+        .stage-container.is-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #stage-gift .gift-box-container {
+            position: relative;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Satisfy', cursive;
+            font-size: 1.2em;
+            color: var(--light-text);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            animation: hintBounce 2s infinite ease-in-out;
+        }
+
+        @keyframes hintBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            50% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        .card {
+            width: 90vw;
+            height: 85vh;
+            max-width: 700px;
+            max-height: 750px;
+            /* --- COLOR FIX: New ambient yellow gradient --- */
+            background-image: linear-gradient(to bottom, var(--card-bg-start), var(--card-bg-end));
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            /* For fireworks canvas */
+        }
+
+        #stage-cover .card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            /* Changed for better spacing */
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #stage-message .card-content {
+            padding: 20px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        /* --- SCROLLBAR FIX: Themed scrollbar to match the card --- */
+        #stage-message .card-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #stage-message .card-content::-webkit-scrollbar-track {
+            background: rgba(139, 69, 19, 0.1);
+            /* Faint brown track */
+            border-radius: 4px;
+        }
+
+        #stage-message .card-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        #stage-message .card-content::-webkit-scrollbar-thumb:hover {
+            background: #e67e22;
+        }
+
+        /* --- PORTRAIT FIX: New SVG Background --- */
+        .portrait-wrapper,
+        .cover-portrait-wrapper {
+            position: relative;
+            margin-bottom: 0;
+            /* Changed for better spacing */
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3cdefs%3e%3cpath id='f' d='M50,5 C70,10 75,30 50,50 C25,30 30,10 50,5 Z' fill='%23f9d423'/%3e%3c/defs%3e%3cg opacity='0.8'%3e%3cuse href='%23f' transform='rotate(0, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(60, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(120, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(180, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(240, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(300, 50, 50) scale(1.1)'/%3e%3c/g%3e%3cg opacity='0.5' transform='scale(0.85) translate(8.8, 8.8)'%3e%3cuse href='%23f' transform='rotate(30, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(90, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(150, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(210, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(270, 50, 50) scale(1.1)'/%3e%3cuse href='%23f' transform='rotate(330, 50, 50) scale(1.1)'/%3e%3c/g%3e%3c/svg%3e");
+            background-size: 110%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Adjusted the specific margin for the message portrait */
+        .portrait-wrapper {
+            margin-bottom: 25px;
+        }
+
+        .portrait,
+        .cover-portrait {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--text-color);
+            font-size: clamp(2.5em, 8vw, 4em);
+            /* Increased font size */
+            text-align: center;
+            margin: 0;
+            /* Changed for better spacing */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 1.2em;
+            text-align: left;
+            max-width: 60ch;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--text-color);
+            /* Added brown text color */
+        }
+
+        .button-wrapper {
+            text-align: center;
+            margin-top: 30px;
+            padding-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .themed-button {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-family: 'Satisfy', cursive;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background-color .3s, transform .2s, box-shadow .2s;
+            width: 100%;
+            max-width: 350px;
+            box-sizing: border-box;
+        }
+
+        .themed-button:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 500px) {
+            .button-wrapper {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .themed-button {
+                width: auto;
+            }
+        }
+
+        #fireworksCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 30;
+            pointer-events: none;
+            display: none;
+        }
+
+        .gift-box-container {
+            cursor: pointer;
+            perspective: 1200px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gift-box {
+            width: var(--box-size);
+            height: var(--box-size);
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-15deg) rotateY(25deg);
+            transition: transform 0.5s;
+            animation: shake 2.0s ease-in-out infinite;
+            /* Even slower shake */
+        }
+
+        /* Stop shaking when the box is opened */
+        .gift-box.open {
+            animation: none;
+        }
+
+        /* Shake animation keyframes with subtler movement */
+        @keyframes shake {
+            0% {
+                transform: rotateX(-15deg) rotateY(25deg) translateX(0);
+            }
+
+            25% {
+                transform: rotateX(-15deg) rotateY(25deg) translateX(1px) rotateZ(1deg);
+            }
+
+            50% {
+                transform: rotateX(-15deg) rotateY(25deg) translateX(-1px) rotateZ(-1deg);
+            }
+
+            75% {
+                transform: rotateX(-15deg) rotateY(25deg) translateX(1px) rotateZ(1deg);
+            }
+
+            100% {
+                transform: rotateX(-15deg) rotateY(25deg) translateX(0);
+            }
+        }
+
+        .box-lid {
+            width: calc(var(--box-size) + 8px);
+            height: calc(var(--box-size) + 8px);
+            position: absolute;
+            top: calc(30px* -1);
+            left: calc(8px/ -2);
+            transform-style: preserve-3d;
+            transform-origin: 50% 100% calc(var(--box-size)/ -2);
+            /* --- TIMING FIX: Synced to stage transition time --- */
+            transition: transform 1.5s cubic-bezier(.68, -.55, .265, 1.55);
+            /* SLOWED DOWN ANIMATION */
+        }
+
+        .gift-box.open .box-lid {
+            transform: rotateX(120deg)
+        }
+
+        .face {
+            position: absolute;
+            background-color: #5a0000;
+            background-image: url(https://www.transparenttextures.com/patterns/wood-pattern.png), linear-gradient(145deg, #800000 0%, #5a0000 70%);
+            background-size: 150px 150px, cover;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, .5), 0 0 8px rgba(0, 0, 0, .5);
+            border: 1px solid rgba(255, 255, 255, .1)
+        }
+
+        .box-base {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d
+        }
+
+        .box-base .side {
+            width: var(--box-size);
+            height: var(--box-size)
+        }
+
+        .box-base .front {
+            transform: translateZ(calc(var(--box-size)/ 2))
+        }
+
+        .box-base .back {
+            transform: rotateY(180deg) translateZ(calc(var(--box-size)/ 2))
+        }
+
+        .box-base .left {
+            transform: rotateY(-90deg) translateZ(calc(var(--box-size)/ 2))
+        }
+
+        .box-base .right {
+            transform: rotateY(90deg) translateZ(calc(var(--box-size)/ 2))
+        }
+
+        .box-base .bottom {
+            width: var(--box-size);
+            height: var(--box-size);
+            top: calc(var(--box-size)/ 2);
+            transform: rotateX(-90deg)
+        }
+
+        .box-lid .top {
+            width: 100%;
+            height: 100%;
+            transform: translateY(calc(30px/ -2)) rotateX(90deg);
+            transform-style: preserve-3d;
+            overflow: hidden
+        }
+
+        .box-lid .lid-side {
+            width: 100%;
+            height: 30px
+        }
+
+        .box-lid .front {
+            transform: translateZ(calc((var(--box-size) + 8px)/ 2))
+        }
+
+        .box-lid .back {
+            transform: rotateY(180deg) translateZ(calc((var(--box-size) + 8px)/ 2))
+        }
+
+        .box-lid .left {
+            transform: rotateY(-90deg) translateZ(calc((var(--box-size) + 8px)/ 2))
+        }
+
+        .box-lid .right {
+            transform: rotateY(90deg) translateZ(calc((var(--box-size) + 8px)/ 2))
+        }
+
+        .ribbon {
+            position: absolute;
+            background-color: #f9d423;
+            background-image: url(https://www.transparenttextures.com/patterns/soft-wallpaper.png), linear-gradient(135deg, #fff2a6 0%, #f9d423 50%, #b89b00 100%);
+            background-size: 50px 50px, cover;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, .5), 0 2px 5px rgba(0, 0, 0, .3)
+        }
+
+        .ribbon-h {
+            width: 100%;
+            height: 25px;
+            top: calc(50% - 25px/ 2)
+        }
+
+        .ribbon-v {
+            width: 25px;
+            height: 100%;
+            left: calc(50% - 25px/ 2)
+        }
+
+        .box-base .ribbon,
+        .box-lid .top .ribbon,
+        .box-base .front .ribbon,
+        .box-base .back .ribbon,
+        .box-base .left .ribbon,
+        .box-base .right .ribbon {
+            z-index: 1;
+            transform: translateZ(1px)
+        }
+
+        .bow {
+            position: absolute;
+            top: calc(50% - 35px);
+            left: calc(50% - 35px);
+            width: 70px;
+            height: 70px;
+            transform-style: preserve-3d;
+            transform: translateZ(2px) rotateX(-20deg);
+            opacity: 1;
+            transition: opacity .5s;
+            z-index: 2
+        }
+
+        .gift-box.open .bow {
+            opacity: 0
+        }
+
+        .bow-loop {
+            position: absolute;
+            width: 30px;
+            height: 60px;
+            border: 4px solid #f9d423;
+            border-radius: 50%;
+            transform-origin: bottom center;
+            background-color: #f9d423;
+            background-image: linear-gradient(135deg, #fff2a6 0%, #f9d423 50%);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, .5)
+        }
+
+        .bow-loop-left {
+            left: 5px;
+            transform: rotateZ(-45deg) rotateX(20deg)
+        }
+
+        .bow-loop-right {
+            right: 5px;
+            transform: rotateZ(45deg) rotateX(-20deg)
+        }
+
+        .bow-center {
+            position: absolute;
+            width: 22px;
+            height: 25px;
+            background: #f9d423;
+            background-image: linear-gradient(to right, #b89b00 10%, #fff2a6 50%, #b89b00 90%);
+            border-radius: 4px;
+            top: 22px;
+            left: 24px;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, .4), 1px 1px 3px rgba(0, 0, 0, .3);
+            border: 1px solid #b89b00;
+            z-index: 10
+        }
+
+        .burst-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 50;
+        }
+
+        .burst-container .particle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 12px;
+            /* Increased size */
+            height: 12px;
+            /* Increased size */
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .burst-container.animate .particle {
+            animation: burst 1.2s ease-out forwards;
+            /* Increased duration */
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* --- ADDED FOR TYPEWRITER EFFECT --- */
+        .typing-cursor {
+            display: inline-block;
+            width: 0.6em;
+            height: 1.1em;
+            background-color: var(--primary-color);
+            box-shadow: 0 0 8px var(--primary-color);
+            border-radius: 1px;
+            animation: blink 1s step-end infinite;
+            margin-left: 3px;
+            vertical-align: bottom;
+        }
+
+        @keyframes blink {
+
+            from,
+            to {
+                background-color: transparent;
+                box-shadow: none;
+            }
+
+            50% {
+                background-color: var(--primary-color);
+                box-shadow: 0 0 8px var(--primary-color);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="twilight-canvas"></canvas>
+
+    <div class="stage-container is-active" id="stage-gift">
+        <div class="gift-box-container" id="giftContainer">
+            <div class="gift-box" id="giftBox">
+                <div class="box-base">
+                    <div class="face side front">
+                        <div class="ribbon ribbon-v"></div>
+                    </div>
+                    <div class="face side back">
+                        <div class="ribbon ribbon-v"></div>
+                    </div>
+                    <div class="face side left">
+                        <div class="ribbon ribbon-h"></div>
+                    </div>
+                    <div class="face side right">
+                        <div class="ribbon ribbon-h"></div>
+                    </div>
+                    <div class="face bottom"></div>
+                </div>
+                <div class="box-lid">
+                    <div class="face top">
+                        <div class="ribbon ribbon-h"></div>
+                        <div class="ribbon ribbon-v"></div>
+                        <div class="bow">
+                            <div class="bow-loop bow-loop-left"></div>
+                            <div class="bow-loop bow-loop-right"></div>
+                            <div class="bow-center"></div>
+                        </div>
+                    </div>
+                    <div class="face lid-side front"></div>
+                    <div class="face lid-side back"></div>
+                    <div class="face lid-side left"></div>
+                    <div class="face lid-side right"></div>
+                </div>
+            </div>
+        </div>
+        <div class="burst-container" id="burstContainer"></div>
+        <div class="hint" id="hint">A special gift from the mountains</div>
+    </div>
+
+    <div class="stage-container" id="stage-cover">
+        <div class="card">
+            <div class="card-content">
+                <div class="cover-portrait-wrapper">
+                    <img id="cover-portrait" class="cover-portrait" src="">
+                </div>
+                <h1>Happy Birthday,<br>Mehak!</h1>
+                <button id="open-card-btn" class="themed-button">Open Card</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stage-container" id="stage-message">
+        <div class="card">
+            <div class="card-content" id="page-content">
+            </div>
+        </div>
+    </div>
+    <canvas id="fireworksCanvas"></canvas>
+
+
+    <script>
+        // --- Configuration ---
+        const HER_NAME = "Mehak";
+        const YOUR_NAME = "Piyush";
+        const PORTRAIT_URL = "Mehak's_Pic_1.jpg";
+        const MESSAGE_PORTRAIT_URL = "Mehak's_Pic_2.jpg";
+
+        const fullMessage = `It’s your birthday, and I know how good it feels today. Friends wish you, family members bless you, and all this makes us feel that we mean something to them and feel supported.\n\n
+            You remember last year when I didn’t know your birthday? Then, you casually gave us your birthday treat. And look at me, how foolish I was-I didn’t even ask for your birthday date at that time! But now I know and won’t forget.\n\n
+            Once, you told me that your name is just too common and you don’t like it much. But let me tell you, your name signifies a pleasant and enchanting aroma, and you make the people around you feel the same with your acts of kindness, helpfulness, and by making them laugh with your childish acts.\n\n
+            Speaking of childish acts, I’m reminded of so many moments when you were just being your playful self 🤭. Let me jog your memory with one of those. You might have forgotten how our probability teacher, in front of the whole class, told us that you ran after seeing a monkey, jumping like a child. She couldn’t control her laughter, and the best part? She forgot your name at that moment! The whole class was laughing-not at you, but at your reaction 😂.\n\n
+            [PORTRAIT]\n
+            Mehak, you are just superb. I’ve said it before, I’m saying it again, and I mean it. I know you roll your eyes when I say that, but hear me out. You’re the most beautiful, brilliant, and magnificently amazing person I know. You’re so smart, so talented, and you’ve got this incredible never-give-up attitude that sets you apart from others. How could someone with all that not be perfect? Your life so far is like an amazing story-full of moments that make you, you, and leave the rest of us in awe of how you make everything so memorable and perfect.\n\n
+            I call myself an overthinker, and you know it, but from my perspective, you’re an overthinker too. I know you sometimes worry and doubt how amazing you are, but trust me, you’ve got everything it takes to enjoy life while working toward a great future. Don’t worry too much about how things will go in the future; let yourself live in the present moment. When you focus too much on the future, you might forget to enjoy the present. You’re not a god who can see the future-what’s in our hands is making the best of today. So, just go with the flow. Give your best in the present, and the rest will fall into place.\n\n
+            Today’s your day, so let’s make it all about you. Forget every worry, every stress, and go have the best time with your friends. Throw a birthday treat, play your favorite games, binge those movies you love, or do anything that makes your heart happy. You deserve it.\n\n
+            Here’s to celebrating you today and always. Go make this day as unforgettable as you are!\n\n
+            With all my wishes, ${YOUR_NAME}.\n\n
+            [BUTTONS]`;
+
+        // --- DOM Elements ---
+        const giftContainer = document.getElementById('giftContainer');
+        const giftBox = document.getElementById('giftBox');
+        const burstContainer = document.getElementById('burstContainer');
+        const openCardBtn = document.getElementById('open-card-btn');
+        const pageContent = document.getElementById('page-content');
+        const coverPortrait = document.getElementById('cover-portrait');
+        const twilightCanvas = document.getElementById('twilight-canvas');
+        const fireworksCanvas = document.getElementById('fireworksCanvas');
+        const fireworksCtx = fireworksCanvas.getContext('2d');
+        const stageGift = document.getElementById('stage-gift');
+        const stageCover = document.getElementById('stage-cover');
+        const stageMessage = document.getElementById('stage-message');
+
+        // --- NEW: Utility for typewriter effect ---
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        function createBurstParticles() {
+            // --- INCREASED PARTICLE COUNT AND SPREAD ---
+            for (let i = 0; i < 200; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const angle = Math.random() * 360;
+                const distance = Math.random() * 200 + 150; // Increased spread
+                const x = Math.cos(angle * (Math.PI / 180)) * distance;
+                const y = Math.sin(angle * (Math.PI / 180)) * distance;
+                particle.style.setProperty('--x', `${x}px`);
+                particle.style.setProperty('--y', `${y}px`);
+                const colors = ['#f9d423', '#e67e22', '#d35400', '#f1c40f', '#ffffff'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                burstContainer.appendChild(particle);
+            }
+        }
+
+        let isGiftOpened = false;
+        // --- RE-TIMED ANIMATION ---
+        function openGift() {
+            if (isGiftOpened) return;
+            isGiftOpened = true;
+            if (navigator.vibrate) navigator.vibrate(50);
+
+            // 1. Trigger the lid opening animation (1.5s)
+            giftBox.classList.add('open');
+            burstContainer.classList.add('animate');
+            giftContainer.style.cursor = 'default';
+
+            // 2. After 900ms, start the cross-fade. This ensures the card is fully
+            // visible at the exact moment the 1.5s lid animation finishes.
+            setTimeout(() => {
+                stageGift.classList.remove('is-active'); // Start fading out the gift
+                stageCover.classList.add('is-active');  // Start fading in the card
+            }, 900);
+        }
+
+
+        // --- CHANGED: This function now only parses the message into a data structure ---
+        function parseMessage() {
+            const elements = [];
+            const paragraphs = fullMessage.split('\n');
+            paragraphs.forEach(p => {
+                const trimmedP = p.trim();
+                if (trimmedP) {
+                    if (trimmedP === '[PORTRAIT]') {
+                        elements.push({ type: 'portrait' });
+                    } else if (trimmedP === '[BUTTONS]') {
+                        elements.push({ type: 'buttons' });
+                    } else {
+                        // --- FIX: Removed the .replace() calls to keep emojis as unicode characters ---
+                        elements.push({
+                            type: 'p',
+                            content: trimmedP
+                        });
+                    }
+                }
+            });
+            return elements;
+        }
+
+        // --- NEW: Typewriter effect function ---
+        async function typeMessage(elements, container) {
+                const typingSpeed = 40;
+                const elementPause = 400;
+                container.innerHTML = '';
+
+                let userHasScrolled = false;
+
+                // Detect user scrolling to disable auto-scrolling
+                const scrollHandler = () => {
+                    userHasScrolled = true;
+                    // Remove the event listener after the first scroll to avoid overhead
+                    container.removeEventListener('scroll', scrollHandler);
+                };
+                container.addEventListener('scroll', scrollHandler);
+
+                const cursor = document.createElement('span');
+                cursor.className = 'typing-cursor';
+
+                for (const element of elements) {
+                    if (element.type === 'p') {
+                        const p = document.createElement('p');
+                        container.appendChild(p);
+                        const textNode = document.createTextNode('');
+                        p.appendChild(textNode);
+                        p.appendChild(cursor);
+
+                        for (const char of element.content) {
+                            textNode.nodeValue += char;
+                            if (!userHasScrolled) {
+                                // Only scroll to keep the typing content in view if the user hasn't scrolled
+                                cursor.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                            }
+                            await sleep(typingSpeed);
+                        }
+                        container.appendChild(cursor);
+                    } else if (element.type === 'portrait') {
+                        const el = document.createElement('div');
+                        el.innerHTML = `<div class="portrait-wrapper"><img class="portrait" src="${MESSAGE_PORTRAIT_URL}" alt="Portrait"></div>`;
+                        container.appendChild(el.firstChild);
+                        container.appendChild(cursor);
+                        if (!userHasScrolled) {
+                            cursor.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                        }
+                        await sleep(elementPause);
+                    } else if (element.type === 'buttons') {
+                        const el = document.createElement('div');
+                        el.innerHTML = `<div class="button-wrapper"><button class="themed-button" onclick="triggerCelebration()">A Birthday Surprise!</button><button class="themed-button" onclick="resetAnimation()">Replay</button></div>`;
+                        container.appendChild(el.firstChild);
+                        if (!userHasScrolled) {
+                            el.firstChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                        }
+                    }
+                }
+                cursor.remove();
+                // Clean up the scroll event listener
+                container.removeEventListener('scroll', scrollHandler);
+            }
+
+
+        // --- FIREWORKS LOGIC ---
+        let celebrationInProgress = false;
+        const fireworkColors = ["#f9d423", "#f5f5dc", "#c62828", "#ffffff"];
+        let fireworks = [], fireworkParticles = [];
+        class Firework { constructor(e, t, r, s) { this.x = e, this.y = t, this.targetX = r, this.targetY = s; const a = fireworkColors[Math.floor(Math.random() * fireworkColors.length)]; this.color = a, this.trail = [], this.speed = 2 * Math.random() + 2, this.angle = Math.atan2(s - t, r - e), this.brightness = 0, this.fade = !1 } update() { if (this.fade) return this.brightness -= 4, this.brightness <= 0; this.x += Math.cos(this.angle) * this.speed, this.y += Math.sin(this.angle) * this.speed, this.brightness += 3, this.brightness > 100 && (this.brightness = 100), this.trail.push({ x: this.x, y: this.y, brightness: this.brightness }), this.trail.length > 5 && this.trail.shift(); const e = Math.hypot(this.targetX - this.x, this.targetY - this.y); return e < this.speed || this.y < this.targetY ? (this.explode(), !0) : !1 } draw() { const e = this.trail[0]; if (!e) return; fireworksCtx.beginPath(), fireworksCtx.moveTo(e.x, e.y); for (let t = 1; t < this.trail.length; t++)fireworksCtx.lineTo(this.trail[t].x, this.trail[t].y); fireworksCtx.strokeStyle = this.color, fireworksCtx.globalAlpha = this.brightness / 100, fireworksCtx.lineWidth = 2, fireworksCtx.stroke(), fireworksCtx.globalAlpha = 1 } explode() { for (let e = 0; e < 250; e++)fireworkParticles.push(new FireworkParticle(this.x, this.y, this.color)) } }
+        class FireworkParticle { constructor(e, t, r) { this.x = e, this.y = t, this.v = { x: 8 * Math.random() - 4, y: 8 * Math.random() - 4 }, this.gravity = .1, this.friction = .98, this.alpha = 1, this.fade = .02, this.color = r, this.size = 2 } update() { return this.v.x *= this.friction, this.v.y *= this.friction, this.v.y += this.gravity, this.x += this.v.x, this.y += this.v.y, this.alpha -= this.fade, this.alpha <= this.fade } draw() { fireworksCtx.save(), fireworksCtx.globalAlpha = this.alpha, fireworksCtx.fillStyle = this.color, fireworksCtx.beginPath(), fireworksCtx.arc(this.x, this.y, this.size, 0, 2 * Math.PI), fireworksCtx.fill(), fireworksCtx.restore() } }
+        function animateFireworks() { fireworksCtx.globalCompositeOperation = "destination-out", fireworksCtx.fillStyle = "rgba(0,0,0, 0.15)", fireworksCtx.fillRect(0, 0, fireworksCanvas.width, fireworksCanvas.height), fireworksCtx.globalCompositeOperation = "lighter", fireworks = fireworks.filter(e => !e.update()), fireworkParticles = fireworkParticles.filter(e => !e.update()), fireworks.forEach(e => e.draw()), fireworkParticles.forEach(e => e.draw()); if (fireworks.length > 0 || fireworkParticles.length > 0) { requestAnimationFrame(animateFireworks) } else { fireworksCanvas.style.display = "none"; celebrationInProgress = !1 } }
+        function launchFirework() { const e = window.innerWidth, t = window.innerHeight, r = e * Math.random(), s = t, a = e * Math.random(), i = t * Math.random() / 2; fireworks.push(new Firework(r, s, a, i)) }
+
+        function triggerCelebration() {
+            if (celebrationInProgress) return;
+            celebrationInProgress = true;
+            fireworksCanvas.width = window.innerWidth;
+            fireworksCanvas.height = window.innerHeight;
+            navigator.vibrate && navigator.vibrate([100, 50, 100]);
+            fireworksCanvas.style.display = "block";
+            launchFirework();
+            animateFireworks();
+            for (let e = 1; e < 15; e++) setTimeout(launchFirework, 100 * e);
+            const e = setInterval(launchFirework, 250);
+            setTimeout(() => clearInterval(e), 5000);
+        }
+
+        function resetAnimation() {
+            if (navigator.vibrate) navigator.vibrate(50);
+            window.location.reload()
+        }
+
+        // --- BACKGROUND CANVAS ---
+        let mouseX = window.innerWidth / 2, distantMountainsPath, closerHillsPath;
+        const leaves = [], leafColors = ["#f9d423", "#ffb030", "#e67e22", "#DAA520", "#FFD700"], leafSprites = [], leafShapes = [new Path2D("M25 0 C45 15, 45 30, 50 50 C45 70, 35 90, 25 100 C15 90, 5 70, 0 50 C5 30, 5 15, 25 0 Z"), new Path2D("M50 0 L61 35 L98 35 L68 57 L79 91 L50 70 L21 91 L32 57 L2 35 L39 35 Z")]; // --- UPDATED leafColors ---
+        const stars = [], nebulaTexture = document.createElement("canvas");
+        let nebulaCtx = twilightCanvas.getContext("2d"), nebulaOffset = 0, nebulaSpeed = .5;
+        function createNebulaTexture() {
+            const e = nebulaTexture;
+            e.width = 2 * twilightCanvas.width,
+                e.height = twilightCanvas.height,
+                nebulaCtx = e.getContext("2d");
+            const t = nebulaCtx.createRadialGradient(e.width / 2, e.height / 2, 0, e.width / 2, e.height / 2, Math.max(e.width, e.height) / 2);
+            t.addColorStop(0, "rgba(100, 0, 150, 0.1)"),
+                t.addColorStop(.5, "rgba(100, 10, 100, 0.15)"),
+                t.addColorStop(1, "rgba(0, 0, 0, 0)"),
+                nebulaCtx.fillStyle = t,
+                nebulaCtx.fillRect(0, 0, e.width, e.height);
+            for (let r = 0; r < 50; r++) {
+                const o = Math.random() * e.width,
+                    a = Math.random() * e.height,
+                    i = 100 * Math.random() + 50,
+                    n = `rgba(${50 * Math.random() + 50}, ${50 * Math.random() + 50}, ${50 * Math.random() + 100}, 0.05)`;
+                nebulaCtx.beginPath(),
+                    nebulaCtx.arc(o, a, i, 0, 2 * Math.PI),
+                    nebulaCtx.fillStyle = n,
+                    nebulaCtx.fill()
+            }
+        }
+        function generateStars() {
+            stars.length = 0;
+            const e = window.innerWidth < 768 ? 100 : 250;
+            for (let t = 0; t < e; t++)
+                stars.push({
+                    x: Math.random() * twilightCanvas.width,
+                    y: .7 * Math.random() * twilightCanvas.height,
+                    radius: 1.5 * Math.random() + .5,
+                    alpha: Math.random(),
+                    flickerSpeed: .05 * Math.random() + .01
+                })
+        }
+        function drawStars() {
+            stars.forEach(e => {
+                e.alpha += e.flickerSpeed * (Math.random() > .5 ? 1 : -1),
+                    e.alpha > 1 && (e.alpha = 1),
+                    e.alpha < .2 && (e.alpha = .2),
+                    twilightCanvas.getContext("2d").beginPath(),
+                    twilightCanvas.getContext("2d").arc(e.x, e.y, e.radius, 0, 2 * Math.PI),
+                    // --- Reverted star color back to white ---
+                    twilightCanvas.getContext("2d").fillStyle = `rgba(255, 255, 255, ${e.alpha})`,
+                    twilightCanvas.getContext("2d").fill()
+            })
+        }
+        function resizeCanvas() {
+            twilightCanvas.width = window.innerWidth,
+                twilightCanvas.height = window.innerHeight,
+                fireworksCanvas.width = window.innerWidth,
+                fireworksCanvas.height = window.innerHeight,
+                distantMountainsPath = new Path2D,
+                distantMountainsPath.moveTo(-100, window.innerHeight),
+                distantMountainsPath.lineTo(-100, .5 * window.innerHeight),
+                distantMountainsPath.quadraticCurveTo(.25 * window.innerWidth, .35 * window.innerHeight, .5 * window.innerWidth, .5 * window.innerHeight),
+                distantMountainsPath.quadraticCurveTo(.8 * window.innerWidth, .6 * window.innerHeight, window.innerWidth + 100, .45 * window.innerHeight),
+                distantMountainsPath.lineTo(window.innerWidth + 100, window.innerHeight),
+                distantMountainsPath.closePath(),
+                closerHillsPath = new Path2D,
+                closerHillsPath.moveTo(-100, window.innerHeight),
+                closerHillsPath.lineTo(-100, .7 * window.innerHeight),
+                closerHillsPath.quadraticCurveTo(.3 * window.innerWidth, .6 * window.innerHeight, .6 * window.innerWidth, .75 * window.innerHeight),
+                closerHillsPath.quadraticCurveTo(.9 * window.innerWidth, .8 * window.innerHeight, window.innerWidth + 100, .7 * window.innerHeight),
+                closerHillsPath.lineTo(window.innerWidth + 100, window.innerHeight),
+                closerHillsPath.closePath(),
+                createNebulaTexture(),
+                generateStars(),
+                initTwilightScene()
+        }
+        window.addEventListener("resize", resizeCanvas),
+            window.addEventListener("mousemove", e => { mouseX = e.clientX });
+
+        function initTwilightScene() {
+            if (0 === leafSprites.length) {
+                const e = 30;
+                leafShapes.forEach(t => {
+                    leafColors.forEach(r => {
+                        const o = document.createElement("canvas");
+                        o.width = e, o.height = e;
+                        const a = o.getContext("2d");
+                        a.fillStyle = r, a.translate(e / 2, e / 2), a.scale(e / 100, e / 100), a.translate(-50, -50), a.fill(t), leafSprites.push(o)
+                    })
+                })
+            }
+            leaves.length = 0;
+            const e = window.innerWidth < 768 ? 30 : 60;  // REDUCED LEAF COUNT
+            for (let t = 0; t < e; t++)leaves.push({ x: Math.random() * twilightCanvas.width, y: -20 - Math.random() * twilightCanvas.height, size: 15 * Math.random() + 10, speedY: 1 * Math.random() + .5, sway: Math.random() * Math.PI, rotation: 360 * Math.random(), rotationSpeed: 2 * (Math.random() - .5), sprite: leafSprites[Math.floor(Math.random() * leafSprites.length)], layer: Math.random() > .4 ? "foreground" : "background" });
+            leaves.sort((e, t) => "background" === e.layer ? -1 : 1)
+        }
+
+        let frameCounter = 0;
+        function animateTwilightScene() {
+            requestAnimationFrame(animateTwilightScene),
+                frameCounter++;
+            const { width: e, height: t } = twilightCanvas,
+                r = twilightCanvas.getContext("2d").createLinearGradient(0, 0, 0, t);
+            r.addColorStop(0, getComputedStyle(document.documentElement).getPropertyValue("--bg-start").trim()),
+                r.addColorStop(1, getComputedStyle(document.documentElement).getPropertyValue("--bg-end").trim()),
+                twilightCanvas.getContext("2d").fillStyle = r,
+                twilightCanvas.getContext("2d").fillRect(0, 0, e, t),
+                nebulaOffset = (nebulaOffset + nebulaSpeed) % nebulaTexture.width,
+                twilightCanvas.getContext("2d").drawImage(nebulaTexture, nebulaOffset - nebulaTexture.width, 0, nebulaTexture.width, nebulaTexture.height),
+                twilightCanvas.getContext("2d").drawImage(nebulaTexture, nebulaOffset, 0, nebulaTexture.width, nebulaTexture.height),
+                twilightCanvas.getContext("2d").drawImage(nebulaTexture, nebulaOffset + nebulaTexture.width, 0, nebulaTexture.width, nebulaTexture.height),
+                drawStars();
+            const o = twilightCanvas.getContext("2d").createRadialGradient(e - 80, 80, 0, e - 80, 80, 100),
+                a = .5 + .2 * Math.sin(.01 * frameCounter);
+            o.addColorStop(0, `rgba(255, 255, 240, ${a})`),
+                o.addColorStop(1, "rgba(255, 255, 240, 0)"),
+                twilightCanvas.getContext("2d").fillStyle = o,
+                twilightCanvas.getContext("2d").fillRect(0, 0, e, t),
+                twilightCanvas.getContext("2d").fillStyle = "rgba(255, 255, 240, 0.8)",
+                twilightCanvas.getContext("2d").beginPath(),
+                twilightCanvas.getContext("2d").arc(e - 80, 80, 30, 0, 2 * Math.PI),
+                twilightCanvas.getContext("2d").fill(),
+                twilightCanvas.getContext("2d").fillStyle = r,
+                twilightCanvas.getContext("2d").beginPath(),
+                twilightCanvas.getContext("2d").arc(e - 70, 70, 28, 0, 2 * Math.PI),
+                twilightCanvas.getContext("2d").fill();
+            const i = .1 * (mouseX - e / 2);
+            twilightCanvas.getContext("2d").save(),
+                twilightCanvas.getContext("2d").translate(i, 0),
+                twilightCanvas.getContext("2d").fillStyle = "#200A2D",
+                twilightCanvas.getContext("2d").fill(distantMountainsPath),
+                twilightCanvas.getContext("2d").restore();
+            const n = .2 * (mouseX - e / 2);
+            twilightCanvas.getContext("2d").save(),
+                twilightCanvas.getContext("2d").translate(n, 0),
+                twilightCanvas.getContext("2d").fillStyle = "#150520",
+                twilightCanvas.getContext("2d").fill(closerHillsPath),
+                twilightCanvas.getContext("2d").restore(),
+                leaves.forEach(r => {
+                    r.y += r.speedY,
+                        r.x += Math.sin(r.sway),
+                        r.sway += .02,
+                        r.rotation += r.rotationSpeed,
+                        r.y > t + 20 && (r.y = -20, r.x = Math.random() * e),
+                        twilightCanvas.getContext("2d").save(),
+                        twilightCanvas.getContext("2d").globalAlpha = "background" === r.layer ? .4 : .8,
+                        twilightCanvas.getContext("2d").translate(r.x, r.y),
+                        twilightCanvas.getContext("2d").rotate(r.rotation * Math.PI / 180),
+                        twilightCanvas.getContext("2d").drawImage(r.sprite, -r.size / 2, -r.size / 2, r.size, r.size),
+                        twilightCanvas.getContext("2d").restore()
+                })
+        }
+
+        // --- Initial Setup ---
+        window.addEventListener('load', () => {
+            let parsedMessage = parseMessage();
+
+            resizeCanvas();
+            animateTwilightScene();
+            createBurstParticles();
+            coverPortrait.src = PORTRAIT_URL;
+
+            giftContainer.addEventListener('click', openGift, { once: true });
+
+            openCardBtn.addEventListener('click', () => {
+                if (navigator.vibrate) navigator.vibrate(50);
+                stageCover.classList.remove('is-active');
+                setTimeout(() => {
+                    stageMessage.classList.add('is-active');
+                    // --- NEW: Trigger typewriter effect ---
+                    typeMessage(parsedMessage, pageContent);
+                }, 600);
+            }, { once: true });
+        });
+
+        let titleEmojis = ['🍁', '✨', '🍂', '💜', '🌟'];
+        setInterval(() => {
+            document.title = `Happy Birthday, ${HER_NAME}! ${titleEmojis[Math.floor(Math.random() * titleEmojis.length)]}`;
+        }, 1500);
+    </script>
+</body>
+
+</html>
